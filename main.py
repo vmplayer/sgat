@@ -90,6 +90,34 @@ lbSituacao = tk.Label(quadrado, text="Situação Inicial: Pendente", font=("Geor
 
 lbSituacao.pack(pady=(15, 10))
 
+def cadastrar():
+    cliente = enCliente.get().strip()
+    telefone = enTelefone.get().strip()
+    intTele = int(telefone)
+    equipamento = enEquip.get().strip()
+    marca_modelo = enMarca.get().strip()
+    valor = enValor.get().strip()
+    flValor = float(valor)
+    problema = enProblema.get().strip()
+    situacao = "Pendente"
+    print({
+        "cliente": cliente,
+        "telefone": telefone,
+        "equipamento": equipamento,
+        "marca_modelo": marca_modelo,
+        "valor": valor,
+        "problema": problema,
+        "situacao": situacao,
+})
 
+
+btCadastrar = tk.Button(
+    window,
+    text="Cadastrar OS",
+    fg="darkblue",
+    font="Georgia",
+    command=cadastrar
+)
+btCadastrar.pack(pady=(15, 10))
 
 window.mainloop()
